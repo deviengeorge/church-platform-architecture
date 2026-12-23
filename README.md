@@ -6,7 +6,7 @@ A multi-tenant church membership system that I designed, built and run alone for
 
 This repository is an architecture write-up. The application code and all data are private.
 
-**My role:** sole engineer. Design, backend, interface, deployment, support, 2,100+ commits. It is a volunteer project, built alongside my computer science degree.
+**My role:** sole engineer. Design, backend, interface, deployment, support, 2,500+ commits. It is a volunteer project, built alongside my computer science degree.
 
 ## At a glance
 
@@ -15,7 +15,7 @@ This repository is an architecture write-up. The application code and all data a
 | Scale | 24 churches on one install, 1,000+ users, about 20 active daily |
 | Stack | PHP 8.4, Laravel 13, Filament 5, Livewire, Tailwind 4. MySQL/MariaDB. Meilisearch through Laravel Scout. |
 | Access | Per-church roles (Spatie Permission), passkey and authenticator 2FA |
-| Quality | About 1,750 Pest tests in 364 files, Larastan level 5 with no baseline, architecture tests, browser tests |
+| Quality | About 2,700 Pest tests in 430 files, Larastan level 5 with no baseline, architecture tests, browser tests |
 | Hosting | One container (nginx, php-fpm, scheduler, queue worker) built and deployed by Coolify on push to main |
 
 ## What it does
@@ -28,7 +28,7 @@ This repository is an architecture write-up. The application code and all data a
 | Visits | Schedule per priest, priority flags (ill, homebound), calendar feed to phones |
 | Confession | Public self-booking link, walk-in register, calendar, reminders |
 | Gatherings | Rosters, QR attendance and ID cards, points, absence follow-up, end-of-year promotion |
-| Church life | Liturgy schedules, birthdays and anniversaries today, push notifications |
+| Church life | Liturgy schedules, monastery priest rosters with PDF export, birthdays and anniversaries today, push notifications |
 | Administration | Roles per church, feature-usage statistics, in-app announcements |
 
 ## The hard parts
@@ -47,7 +47,7 @@ The source was spreadsheets and paper. People appear twice under spelling varian
 
 ### 3. Users who are not at a desk
 
-Priests and servants use phones. There are five role-specific phone apps beside the admin panel. Each screen has to handle empty, loading, disabled and no-permission states, tables collapse into labelled cards on a phone, and every record with a gap offers the fix, such as a call or WhatsApp to the person.
+Priests and servants use phones. There are six role-specific phone apps beside the admin panel. Each screen has to handle empty, loading, disabled and no-permission states, tables collapse into labelled cards on a phone, and every record with a gap offers the fix, such as a call or WhatsApp to the person.
 
 ### 4. One engineer, no safety net
 
