@@ -31,6 +31,14 @@ This repository is an architecture write-up. The application code and all data a
 | Church life | Liturgy schedules, monastery priest rosters with PDF export, birthdays and anniversaries today, push notifications |
 | Administration | Roles per church, feature-usage statistics, in-app announcements |
 
+## Screens
+
+![Phone apps](assets/05-screens.png)
+
+![Admin panel](assets/06-admin.png)
+
+All screens show generated demo data.
+
 ## The hard parts
 
 ### 1. Isolating 24 churches in one database
