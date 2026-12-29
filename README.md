@@ -14,7 +14,7 @@ This repository is an architecture write-up. The application code and all data a
 |---|---|
 | Problem | Church records lived in spreadsheets and paper, with duplicates and no access control |
 | System | Laravel monolith: one admin panel and six installable phone apps, Arabic right-to-left |
-| Stack | PHP 8.4, Laravel 13, Filament 5, Livewire, Alpine, Tailwind 4, MySQL/MariaDB, Meilisearch |
+| Stack | PHP 8.4, Laravel 13, Filament 5, Livewire, Alpine, Tailwind 4, MariaDB (MySQL 8 in tests), Meilisearch |
 | Scale | 24 churches on one install, 1,000+ users, about 20 active daily |
 | Quality | About 2,900 Pest tests, Larastan level 5 with no baseline, architecture and browser tests |
 | Operations | Push to deploy through CI, point-in-time database recovery, encrypted offsite copies, error tracking, health checks |
@@ -42,11 +42,11 @@ Scale is small. The interesting parts are tenancy, messy data, phone performance
 
 ![Tenancy](assets/02-tenancy.png)
 
-Global scope by default, every exception registered and counted by a test. Details: [docs/tenancy.md](docs/tenancy.md).
+Global scope by default; every place that removes it is registered and counted by a test. Details: [docs/tenancy.md](docs/tenancy.md).
 
 ## Rules that differ per service
 
-Churches do not run their services the same way, so behaviour is set per service and inherited by the classes under it: who takes servant attendance, who opens a session, one session per family or per class, who adds members or gives points, which phone numbers a servant sees, and when an absence raises an alert. The service leader sets them from the phone or the admin panel, and the form shows which value a blank rule follows. One class of rules serves both screens, so they cannot disagree.
+Churches do not run their services the same way, so behaviour is set per service and inherited by the classes under it: who takes servant attendance, who opens a session, one session per group or per class, who adds members or gives points, which phone numbers a servant sees, and when an absence raises an alert. The service leader sets them from the phone or the admin panel, and the form shows which value a blank rule follows. One class of rules serves both screens, so they cannot disagree.
 
 ## Quality and shipping
 
@@ -56,7 +56,7 @@ Details: [docs/engineering-practices.md](docs/engineering-practices.md).
 
 ## Backups and recovery
 
-The database can be restored to any second in the last two weeks.
+The database can be restored to any second in roughly the last 13 days. Uploaded files are not part of this: they are copied by the twice-daily pull.
 
 | Copy | How often | Protects against |
 |---|---|---|
@@ -65,11 +65,11 @@ The database can be restored to any second in the last two weeks.
 | Encrypted offsite copy | with each of the above | losing the server |
 | Pull to a second machine | twice daily | losing the server and the offsite account |
 
-A restore drill downloads the offsite copy and rebuilds it in a throwaway database. Why this shape: [decision 7](docs/decisions.md#7-point-in-time-recovery-instead-of-a-replica).
+A restore drill, run by hand, downloads the offsite copy and rebuilds it in a throwaway database. Why this shape: [decision 7](docs/decisions.md#7-point-in-time-recovery-instead-of-a-replica).
 
 ## Known limits
 
-- One server, no replica. Recovery means restoring from backup by hand, and losing the server can cost the last 5 minutes.
+- One server, no replica. Recovery means restoring from backup by hand, and losing the server can cost the last 5 minutes of database changes, and more of uploaded files.
 - Tenancy is not enforced by the database itself.
 - Attendance needs a connection.
 - Browser tests do not block a release.

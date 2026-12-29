@@ -6,9 +6,11 @@ I am the only engineer, so the safety net has to be automated.
 
 ## What runs
 
+Tests run against MySQL 8; production is MariaDB.
+
 | Check | Notes |
 |---|---|
-| Pint | Code style, locally |
+| Pint | Code style, checked on commit and in CI, where it blocks the deploy |
 | Larastan | Level 5, no baseline file. New debt cannot hide. |
 | Pest feature tests | `RefreshDatabase`, seeded once per run, every test rolls back. Role suites live in `tests/Feature/Roles/<Role>/`. |
 | Architecture tests | Tenancy bypass counts, and Arabic/English translation-key parity. |
@@ -17,9 +19,9 @@ I am the only engineer, so the safety net has to be automated.
 
 ## Tests are written to be read
 
-- Each `it()` name states the rule. `// Given`, `// When`, `// Then` comments mark the parts, in plain Pest with no BDD framework.
+- Each `it()` name states the rule. `// Given`, `// When`, `// Then` comments mark the parts where it helps, in plain Pest with no BDD framework.
 - Files are named after the feature they protect, never after how a bug was found.
-- Browser tests select by `data-test` attributes, not CSS classes or `wire:click`, so restyling cannot break them.
+- Browser tests select mainly by `data-test` attributes, not CSS classes or `wire:click`, so restyling cannot break them.
 - The test database is in memory, so every run starts clean.
 - Parallel sessions use separate databases and cannot trample each other.
 
@@ -34,7 +36,7 @@ Written down once, so I do not rediscover them:
 
 ## Shipping
 
-- CI runs on a self-hosted GitHub Actions runner on the same server, with its own private Docker and capped CPU and memory. It costs no hosted minutes; the price is that builds and production share one machine.
+- CI runs on a self-hosted GitHub Actions runner with capped CPU and memory, so it costs no hosted minutes. It runs the tests a change touches, and the full suite when config, database, dependencies or the workflow change. Architecture tests run in full before every push.
 - Push to main runs CI and deploys. A commit that only touches tests skips the deploy.
 - A feature users should know about gets an announcement file (a login popup and an entry in the in-app guide). A small fix gets an Arabic changelog entry.
 - The schema is loaded from a dump in tests, which keeps hundreds of old migrations out of every run.

@@ -80,7 +80,7 @@ def admin():
 
 def hosting():
     users = [card('Phone apps', 'six roles, installable'), card('Admin panel', 'desktop'), card('Public links', 'confession self-booking')]
-    app = [card('nginx + php-fpm', 'Laravel 13 · Filament 5 · Livewire'), card('Scheduler', 'reminders, birthdays'), card('Queue worker', 'imports, calendar jobs, backup watchdog')]
+    app = [card('nginx + php-fpm', 'Laravel 13 · Filament 5 · Livewire'), card('Scheduler', 'reminders, birthdays'), card('Queue worker', 'imports, calendar jobs')]
     data = [card('MySQL / MariaDB', 'one database, all churches'), card('Meilisearch', 'global search via Scout'), card('Integrations', 'Telegram, Google Calendar'), card('GlitchTip', 'errors via Sentry SDK')]
     ship = [card('git push', 'main'), card('CI', 'own runner · Larastan, Pest, secrets', 'focus'), card('Coolify build', 'multi-stage image'), card('Swap', 'new container'), card('Announce', 'in app, in Arabic')]
     backups = [card('Nightly full backup', 'physical, no downtime'), card('Binary log', 'every change, shipped every 5 minutes', 'focus'), card('Encrypted offsite copy', 'plus a pull to a second machine')]
@@ -93,12 +93,12 @@ def hosting():
     <p class="sub" style="font-size:14px">A commit that only touches tests skips the deploy. Browser tests run as their own CI job and never block a release.</p></div>'''
 
 def tenancy():
-    path = [card('Signed-in user', 'roles are per church'), card('<span class="mono" style="color:var(--ink);font-size:15px">workChurchIds()</span>', 'list of church ids, or null for all'),
+    path = [card('Signed-in user', 'one role set, limited to their churches'), card('<span class="mono" style="color:var(--ink);font-size:15px">workChurchIds()</span>', 'list of church ids, or null for all'),
             card('ChurchScope', 'global scope on every church-owned model', 'focus'), card('Query', 'filtered before it runs')]
     rows = [card('Church A', 'visible to this user', 'focus'), card('Church B', 'filtered out'), card('Church C', 'filtered out')]
     guard = [card('<span class="mono" style="color:var(--ink)">church-scope-bypasses.php</span>', 'every file that drops the scope, with an exact count and a reason'),
-             card('Architecture test', 'counts bypasses in the code; a new one fails CI'), card('Human review', 'the count is raised on purpose, never by accident')]
-    return f'''<div class="page">{head("Every query is scoped to the user's churches", "One install, 24 churches. Isolation is the default; bypassing it is reviewed and counted.")}
+             card('Architecture test', 'counts scope removals in the code; a new one fails the push'), card('Human review', 'the count is raised on purpose, never by accident')]
+    return f'''<div class="page">{head("Every query is scoped to the user's churches", "One install, 24 churches. Isolation is the default; removing the scope is reviewed and counted.")}
     {flow(path)}<div class="label" style="margin:34px 0 12px">Rows in one database, seen by a Church A user</div>
     <div class="row">{rows[0]}{rows[1].replace('class="card ', 'style="opacity:.45" class="card ')}{rows[2].replace('class="card ', 'style="opacity:.45" class="card ')}</div>
     <div class="label" style="margin:40px 0 14px;border-top:2px solid var(--ink);padding-top:24px">The guard on the guard</div>{flow(guard)}</div>'''
@@ -114,12 +114,12 @@ def roles():
     <div class="down">↓</div><div class="row">{''.join(card(a, t) for a, t in domains)}</div></div>'''
 
 def gates():
-    steps = [card('Pint', 'code style, local'), card('Larastan', 'level 5, no baseline'), card('Pest feature', 'seeded once, rollback per test'),
+    steps = [card('Pint', 'code style, blocks deploy'), card('Larastan', 'level 5, no baseline'), card('Pest feature', 'seeded once, rollback per test'),
              card('Architecture', 'tenancy bypasses, Arabic/English parity', 'focus'), card('Browser', 'real browser, own CI job')]
-    rules = ['Each test name states the rule; Given / When / Then comments mark the parts.',
+    rules = ['Each test name states the rule; CI runs the tests a change touches.',
              'Files are named after the feature they protect, never after a bug.',
              'Browser tests select by data-test attributes, not CSS classes.',
-             'Livewire exploit payloads and access-hole tests are part of the suite.']
+             'A Livewire exploit payload and access-hole tests are part of the suite.']
     items = ''.join(f'<div style="border-top:1px solid var(--line);padding:12px 0">{r}</div>' for r in rules)
     return f'''<div class="page">{head("Quality gates around every change", "About 2,900 Pest tests in 460+ files, plus tests of the architecture itself.")}
     {flow(steps)}<div class="label" style="margin:36px 0 10px">Written to be read</div>{items}</div>'''
