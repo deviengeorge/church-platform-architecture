@@ -81,7 +81,7 @@ def admin():
 def hosting():
     users = [card('Phone apps', 'six roles, installable'), card('Admin panel', 'desktop'), card('Public links', 'confession self-booking')]
     app = [card('nginx + php-fpm', 'Laravel 13 · Filament 5 · Livewire'), card('Scheduler', 'reminders, birthdays'), card('Queue worker', 'imports, calendar jobs')]
-    data = [card('MySQL / MariaDB', 'one database, all churches'), card('Meilisearch', 'global search via Scout'), card('Integrations', 'Telegram, Google Calendar'), card('GlitchTip', 'errors via Sentry SDK')]
+    data = [card('MariaDB', 'one database, all churches'), card('Meilisearch', 'global search via Scout'), card('Integrations', 'Telegram, Google Calendar'), card('GlitchTip', 'errors via Sentry SDK')]
     ship = [card('git push', 'main'), card('CI', 'own runner · Larastan, Pest, secrets', 'focus'), card('Coolify build', 'multi-stage image'), card('Swap', 'new container'), card('Announce', 'in app, in Arabic')]
     backups = [card('Nightly full backup', 'physical, no downtime'), card('Binary log', 'every change, shipped every 5 minutes', 'focus'), card('Encrypted offsite copy', 'plus a pull to a second machine')]
     return f'''<div class="page">{head("One container, one push to deploy", "A deliberately small footprint, built to be run by one engineer.")}
@@ -96,7 +96,7 @@ def tenancy():
     path = [card('Signed-in user', 'one role set, limited to their churches'), card('<span class="mono" style="color:var(--ink);font-size:15px">workChurchIds()</span>', 'list of church ids, or null for all'),
             card('ChurchScope', 'global scope on every church-owned model', 'focus'), card('Query', 'filtered before it runs')]
     rows = [card('Church A', 'visible to this user', 'focus'), card('Church B', 'filtered out'), card('Church C', 'filtered out')]
-    guard = [card('<span class="mono" style="color:var(--ink)">church-scope-bypasses.php</span>', 'every file that drops the scope, with an exact count and a reason'),
+    guard = [card('<span class="mono" style="color:var(--ink)">church-scope-bypasses.php</span>', 'every file that drops the scope, with an exact count'),
              card('Architecture test', 'counts scope removals in the code; a new one fails the push'), card('Human review', 'the count is raised on purpose, never by accident')]
     return f'''<div class="page">{head("Every query is scoped to the user's churches", "One install, 24 churches. Isolation is the default; removing the scope is reviewed and counted.")}
     {flow(path)}<div class="label" style="margin:34px 0 12px">Rows in one database, seen by a Church A user</div>
