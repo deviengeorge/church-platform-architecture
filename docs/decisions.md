@@ -45,3 +45,11 @@ Each one: the problem, what I chose, what I passed over, and what it costs.
 - **Chose:** port it into the platform and compare against its real output before switching.
 - **Result:** all 90 seats of a real month matched.
 - **Cost:** some of the old tool's odd rules were kept on purpose.
+
+## 7. Point-in-time recovery instead of a replica
+
+- **Problem:** a daily dump loses up to a day, and a mistake is only noticed later.
+- **Chose:** MariaDB binary log plus nightly physical backups, shipped encrypted offsite.
+- **Passed over:** a replica, which copies a bad delete within seconds and on one server dies with it. Moving to PostgreSQL only for its backup tooling.
+- **Result:** turning it on took about a minute of maintenance. Restore rehearsed before and after.
+- **Cost:** restoring is manual, and failover is not automatic.

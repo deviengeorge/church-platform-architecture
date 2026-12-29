@@ -17,7 +17,7 @@ This repository is an architecture write-up. The application code and all data a
 | Stack | PHP 8.4, Laravel 13, Filament 5, Livewire, Alpine, Tailwind 4, MySQL/MariaDB, Meilisearch |
 | Scale | 24 churches on one install, 1,000+ users, about 20 active daily |
 | Quality | About 2,700 Pest tests, Larastan level 5 with no baseline, architecture and browser tests |
-| Operations | Push to deploy through CI, backups twice daily, error tracking, health checks |
+| Operations | Push to deploy through CI, point-in-time database recovery, encrypted offsite copies, error tracking, health checks |
 
 Scale is small. The interesting parts are tenancy, messy data, phone performance and running it alone.
 
@@ -50,9 +50,22 @@ Global scope by default, every exception registered and counted by a test. Detai
 
 Details: [docs/engineering-practices.md](docs/engineering-practices.md).
 
+## Backups and recovery
+
+The database can be restored to any second in the last two weeks.
+
+| Copy | How often | Protects against |
+|---|---|---|
+| Full physical backup, no downtime | nightly | a corrupted database |
+| Binary log (every change, in order) | every 5 minutes | mistakes between two full backups |
+| Encrypted offsite copy | with each of the above | losing the server |
+| Pull to a second machine | twice daily | losing the server and the offsite account |
+
+A restore drill downloads the offsite copy and rebuilds it in a throwaway database. Why this shape: [decision 7](docs/decisions.md#7-point-in-time-recovery-instead-of-a-replica).
+
 ## Known limits
 
-- One server, no replica. Recovery means restoring from backup.
+- One server, no replica. Recovery means restoring from backup by hand, and losing the server can cost the last 5 minutes.
 - Tenancy is not enforced by the database itself.
 - Attendance needs a connection.
 - Browser tests do not block a release.
