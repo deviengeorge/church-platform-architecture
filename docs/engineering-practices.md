@@ -36,7 +36,7 @@ Written down once, so I do not rediscover them:
 
 ## Shipping
 
-- CI runs on a self-hosted GitHub Actions runner with capped CPU and memory, so it costs no hosted minutes. It runs the tests a change touches, and the full suite when config, database, dependencies or the workflow change. Architecture tests run in full before every push.
+- CI runs on a self-hosted GitHub Actions runner with capped CPU and memory, so it costs no hosted minutes. It runs the tests a change touches, and the full suite when config, database, dependencies or the workflow change. Architecture tests run in full before every push and again in CI.
 - Push to main runs CI and deploys. A commit that only touches tests skips the deploy.
 - A feature users should know about gets an announcement file (a login popup and an entry in the in-app guide). A small fix gets an Arabic changelog entry.
 - The schema is loaded from a dump in tests, which keeps hundreds of old migrations out of every run.

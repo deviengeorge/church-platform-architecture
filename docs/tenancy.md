@@ -26,7 +26,7 @@ Some code must cross church lines on purpose:
 Exceptions are where leaks hide, so they are counted.
 
 1. `tests/Arch/church-scope-bypasses.php` lists every file that drops the scope, with an exact count, and reasons for the less obvious ones.
-2. `ChurchScopeBypassTest` scans the app and compares. A new bypass, or a changed count, fails the pre-push check, and fails CI when a change selects that test. It counts removals of the global scope; queries that pick a church explicitly are not counted.
+2. `ChurchScopeBypassTest` scans the app and compares. A new bypass, or a changed count, fails the pre-push check and CI. It counts removals of the global scope; queries that pick a church explicitly are not counted.
 3. To pass, you review the new bypass the same way as the others (does it re-add a church filter, key off a validated id, serve a guest, or show other churches on purpose?) and then raise the count deliberately.
 
 A tenancy audit on 2026-10-27 re-reviewed every existing bypass against that checklist.

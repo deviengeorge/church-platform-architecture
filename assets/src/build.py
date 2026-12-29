@@ -97,7 +97,7 @@ def tenancy():
             card('ChurchScope', 'global scope on every church-owned model', 'focus'), card('Query', 'filtered before it runs')]
     rows = [card('Church A', 'visible to this user', 'focus'), card('Church B', 'filtered out'), card('Church C', 'filtered out')]
     guard = [card('<span class="mono" style="color:var(--ink)">church-scope-bypasses.php</span>', 'every file that drops the scope, with an exact count'),
-             card('Architecture test', 'counts scope removals in the code; a new one fails the push'), card('Human review', 'the count is raised on purpose, never by accident')]
+             card('Architecture test', 'counts scope removals in the code; a new one fails CI'), card('Human review', 'the count is raised on purpose, never by accident')]
     return f'''<div class="page">{head("Every query is scoped to the user's churches", "One install, 24 churches. Isolation is the default; removing the scope is reviewed and counted.")}
     {flow(path)}<div class="label" style="margin:34px 0 12px">Rows in one database, seen by a Church A user</div>
     <div class="row">{rows[0]}{rows[1].replace('class="card ', 'style="opacity:.45" class="card ')}{rows[2].replace('class="card ', 'style="opacity:.45" class="card ')}</div>
