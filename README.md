@@ -44,6 +44,10 @@ Scale is small. The interesting parts are tenancy, messy data, phone performance
 
 Global scope by default, every exception registered and counted by a test. Details: [docs/tenancy.md](docs/tenancy.md).
 
+## Rules that differ per service
+
+Churches do not run their services the same way, so behaviour is set per service and inherited by the classes under it: who takes servant attendance, who opens a session, one session per family or per class, who adds members or gives points, which phone numbers a servant sees, and when an absence raises an alert. The service leader sets them from the phone or the admin panel, and the form shows which value a blank rule follows. One class of rules serves both screens, so they cannot disagree.
+
 ## Quality and shipping
 
 ![Quality gates](assets/04-quality-gates.png)
