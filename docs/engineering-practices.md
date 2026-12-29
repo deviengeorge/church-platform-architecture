@@ -33,6 +33,7 @@ Written down once, so I do not rediscover them:
 
 ## Shipping
 
+- CI runs on a self-hosted GitHub Actions runner on the same server, with its own private Docker and capped CPU and memory. It costs no hosted minutes; the price is that builds and production share one machine.
 - Push to main runs CI and deploys. A commit that only touches tests skips the deploy.
 - A feature users should know about gets an announcement file (a login popup and an entry in the in-app guide). A small fix gets an Arabic changelog entry.
 - The schema is loaded from a dump in tests, which keeps hundreds of old migrations out of every run.
