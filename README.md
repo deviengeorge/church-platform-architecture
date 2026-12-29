@@ -16,7 +16,7 @@ This repository is an architecture write-up. The application code and all data a
 | System | Laravel monolith: one admin panel and six installable phone apps, Arabic right-to-left |
 | Stack | PHP 8.4, Laravel 13, Filament 5, Livewire, Alpine, Tailwind 4, MySQL/MariaDB, Meilisearch |
 | Scale | 24 churches on one install, 1,000+ users, about 20 active daily |
-| Quality | About 2,700 Pest tests, Larastan level 5 with no baseline, architecture and browser tests |
+| Quality | About 2,900 Pest tests, Larastan level 5 with no baseline, architecture and browser tests |
 | Operations | Push to deploy through CI, point-in-time database recovery, encrypted offsite copies, error tracking, health checks |
 
 Scale is small. The interesting parts are tenancy, messy data, phone performance and running it alone.

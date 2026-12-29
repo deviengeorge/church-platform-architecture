@@ -44,7 +44,7 @@ def phone(name, style=''):
     return f'<div class="phone" style="{style}"><img src="../shots/{name}.jpg"></div>'
 
 def banner():
-    stats = [('24', 'churches, one install'), ('1,000+', 'users'), ('2,500+', 'commits'), ('~2,700', 'automated tests')]
+    stats = [('24', 'churches, one install'), ('1,000+', 'users'), ('2,500+', 'commits'), ('~2,900', 'automated tests')]
     s = ''.join(f'<div><div style="font:700 34px Fraunces">{n}</div><div style="color:var(--soft);font-size:13px">{t}</div></div>' for n, t in stats)
     return f'''<div style="position:relative;height:640px;overflow:hidden">
     <div style="position:absolute;right:0;top:0;bottom:0;width:590px;background:var(--muted);border-left:2px solid var(--ink)"></div>
@@ -119,7 +119,7 @@ def gates():
              'Browser tests select by data-test attributes, not CSS classes.',
              'Livewire exploit payloads and access-hole tests are part of the suite.']
     items = ''.join(f'<div style="border-top:1px solid var(--line);padding:12px 0">{r}</div>' for r in rules)
-    return f'''<div class="page">{head("Quality gates around every change", "About 2,700 Pest tests in 430 files, plus tests of the architecture itself.")}
+    return f'''<div class="page">{head("Quality gates around every change", "About 2,900 Pest tests in 460+ files, plus tests of the architecture itself.")}
     {flow(steps)}<div class="label" style="margin:36px 0 10px">Written to be read</div>{items}</div>'''
 
 FIGURES = {'00-banner': banner, '01-hosting': hosting, '02-tenancy': tenancy, '03-roles-and-surfaces': roles,
