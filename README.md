@@ -67,6 +67,14 @@ The database can be restored to any second in roughly the last 13 days. Uploaded
 
 A restore drill, run by hand, downloads the offsite copy and rebuilds it in a throwaway database. Why this shape: [decision 7](docs/decisions.md#7-point-in-time-recovery-instead-of-a-replica).
 
+## Running it alone
+
+- **Safe deploys:** migrations run before the app serves, and the container refuses to start if they fail. CI waits for the platform's verdict, so a rolled-back deploy is reported as one.
+- **Monitoring:** health checks, a scheduler monitor, a separate backup watchdog and a dead-man ping that alerts when backups stop.
+- **Account protection:** two-factor is mandatory for super admins; public links are rate limited or signed.
+- **Messy data:** Excel import with column mapping, Arabic text normalisation, duplicate matching and merge.
+- **Self-service with review:** a family corrects its own details through a private link, and the church approves the changes before they apply.
+
 ## Known limits
 
 - One server, no replica. Recovery means restoring from backup by hand, and losing the server can cost the last 5 minutes of database changes, and more of uploaded files.
