@@ -12,6 +12,7 @@ I am the only engineer, so the safety net has to be automated.
 | Larastan | Level 5, no baseline file. New debt cannot hide. |
 | Pest feature tests | `RefreshDatabase`, seeded once per run, every test rolls back. Role suites live in `tests/Feature/Roles/<Role>/`. |
 | Architecture tests | Tenancy bypass counts, and Arabic/English translation-key parity. |
+| Secret scanning | gitleaks and detect-secrets on every commit, and again in CI, where a hit blocks the deploy. |
 | Browser tests | A real browser, in a CI job of their own that never blocks a deploy. |
 
 ## Tests are written to be read
