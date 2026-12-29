@@ -82,11 +82,13 @@ def hosting():
     users = [card('Phone apps', 'six roles, installable'), card('Admin panel', 'desktop'), card('Public links', 'confession self-booking')]
     app = [card('nginx + php-fpm', 'Laravel 13 · Filament 5 · Livewire'), card('Scheduler', 'reminders, birthdays'), card('Queue worker', 'imports, calendar jobs, backup watchdog')]
     data = [card('MySQL / MariaDB', 'one database, all churches'), card('Meilisearch', 'global search via Scout'), card('Integrations', 'Telegram, Google Calendar'), card('GlitchTip', 'errors via Sentry SDK')]
-    ship = [card('git push', 'main'), card('CI', 'Larastan + Pest', 'focus'), card('Coolify build', 'multi-stage image'), card('Swap', 'new container'), card('Announce', 'in app, in Arabic')]
+    ship = [card('git push', 'main'), card('CI', 'own runner · Larastan, Pest, secrets', 'focus'), card('Coolify build', 'multi-stage image'), card('Swap', 'new container'), card('Announce', 'in app, in Arabic')]
+    backups = [card('Nightly full backup', 'physical, no downtime'), card('Binary log', 'every change, shipped every 5 minutes', 'focus'), card('Encrypted offsite copy', 'plus a pull to a second machine')]
     return f'''<div class="page">{head("One container, one push to deploy", "A deliberately small footprint, built to be run by one engineer.")}
     <div class="row">{''.join(users)}</div><div class="down">↓ &nbsp;<span class="mono">Traefik · TLS</span></div>
     <div class="card focus" style="padding:22px"><div class="label" style="color:var(--blue);margin-bottom:14px">One app container · supervisor</div><div class="row">{''.join(app)}</div></div>
     <div class="down">↓</div><div class="row">{''.join(data)}</div>
+    <div class="label" style="margin:40px 0 14px;border-top:2px solid var(--ink);padding-top:24px">Point-in-time recovery</div>{flow(backups)}
     <div class="label" style="margin:40px 0 14px;border-top:2px solid var(--ink);padding-top:24px">Shipping</div>{flow(ship)}
     <p class="sub" style="font-size:14px">A commit that only touches tests skips the deploy. Browser tests run as their own CI job and never block a release.</p></div>'''
 
